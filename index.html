@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>小笠原旅行ガイド 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@400;600&display=swap');
+
+:root {
+  --ocean: #0a5c7a;
+  --ocean-light: #1a8aaa;
+  --ocean-pale: #e8f4f8;
+  --sand: #f5efe6;
+  --sand-dark: #d4c5a9;
+  --leaf: #2d6a4f;
+  --leaf-light: #52b788;
+  --leaf-pale: #e8f5ee;
+  --sun: #e07b39;
+  --sun-pale: #fef3eb;
+  --coral: #c0392b;
+  --coral-pale: #fdecea;
+  --night: #1a1f3a;
+  --night-light: #6c7eb5;
+  --night-pale: #eef0f8;
+  --text: #1c2b2f;
+  --text-mid: #4a6068;
+  --text-light: #8a9fa5;
+  --bg: #f8f5f0;
+  --white: #ffffff;
+  --border: rgba(10,92,122,0.12);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.header {
+  background: var(--ocean);
+  color: var(--white);
+  padding: 20px 20px 0;
+  position: relative;
+  overflow: hidden;
+}
+.header::after {
+  content: '';
+  display: block;
+  height: 28px;
+  background: var(--bg);
+  border-radius: 28px 28px 0 0;
+  margin-top: 16px;
+}
+.header-wave {
+  position: absolute;
+  bottom: 28px;
+  right: -20px;
+  width: 140px;
+  height: 100px;
+  opacity: 0.12;
+}
+.header-label { font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 4px; }
+.header-title { font-family: 'Shippori Mincho', serif; font-size: 26px; font-weight: 600; line-height: 1.3; margin-bottom: 6px; }
+.header-dates { font-size: 13px; opacity: 0.8; margin-bottom: 14px; }
+.header-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 4px 10px; font-size: 12px; }
+
+.nav {
+  display: flex;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex: 1;
+  min-width: 72px;
+  padding: 12px 4px 10px;
+  background: none;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  cursor: pointer;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 11px;
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-btn.active { color: var(--ocean); border-bottom-color: var(--ocean); }
+.nav-icon { font-size: 18px; }
+
+.section { display: none; padding: 20px 16px 80px; }
+.section.active { display: block; }
+
+.day-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin-bottom: 16px;
+  padding-bottom: 2px;
+}
+.day-tabs::-webkit-scrollbar { display: none; }
+.day-tab {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 12px;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.day-tab.active { background: var(--ocean); border-color: var(--ocean); color: var(--white); }
+
+.day-card { display: none; }
+.day-card.active { display: block; }
+
+.day-header-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.day-icon-circle { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.day-title-text { font-size: 16px; font-weight: 700; }
+.day-subtitle { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+.timeline { position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: linear-gradient(to bottom, var(--ocean-light), transparent);
+}
+.event { display: flex; gap: 12px; margin-bottom: 10px; position: relative; }
+.event-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2.5px solid var(--ocean);
+  background: var(--white);
+  flex-shrink: 0; margin-top: 14px; z-index: 1;
+}
+.event-dot.highlight { background: var(--ocean); }
+.event-body { flex: 1; background: var(--white); border-radius: var(--radius-sm); border: 1px solid var(--border); padding: 10px 12px; }
+.event-time { font-size: 11px; color: var(--ocean-light); font-weight: 700; letter-spacing: 0.05em; margin-bottom: 3px; }
+.event-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.event-desc { font-size: 12px; color: var(--text-mid); line-height: 1.6; }
+.event-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
+.etag { font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+.etag-toilet { background: var(--leaf-pale); color: var(--leaf); }
+.etag-no-toilet { background: var(--coral-pale); color: var(--coral); }
+.etag-power { background: var(--sun-pale); color: var(--sun); }
+.etag-swim { background: var(--ocean-pale); color: var(--ocean); }
+.etag-food { background: var(--sand); color: #7a5c30; }
+.etag-bus { background: var(--night-pale); color: var(--night); }
+
+/* cycling */
+.cycling-day-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.cycling-tab {
+  flex: 1; padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 13px; font-weight: 500; color: var(--text-mid);
+  cursor: pointer; text-align: center; transition: all 0.2s;
+}
+.cycling-tab.active { background: var(--ocean); border-color: var(--ocean); color: var(--white); }
+.cycling-panel { display: none; }
+.cycling-panel.active { display: block; }
+
+.info-card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border); padding: 14px 16px; margin-bottom: 12px; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.info-cell { background: var(--ocean-pale); border-radius: var(--radius-sm); padding: 10px 12px; }
+.info-cell-label { font-size: 11px; color: var(--ocean); margin-bottom: 3px; }
+.info-cell-val { font-size: 15px; font-weight: 700; color: var(--ocean); }
+.section-sub { font-size: 13px; font-weight: 700; color: var(--text-mid); margin: 14px 0 8px; padding-left: 4px; }
+
+/* route card */
+.route-step {
+  margin-bottom: 6px;
+}
+.route-spot {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  padding: 11px 13px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.route-move {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+.route-move-line {
+  width: 1.5px;
+  height: 24px;
+  background: var(--ocean-light);
+  opacity: 0.4;
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+.route-move-text { font-size: 11px; color: var(--text-light); }
+.spot-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ocean); color: white;
+  font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.spot-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.spot-time { font-size: 12px; color: var(--ocean-light); font-weight: 500; }
+.spot-desc { font-size: 12px; color: var(--text-mid); line-height: 1.6; margin-top: 4px; }
+.spot-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+
+.toilet-ok { background: var(--leaf-pale); color: var(--leaf); font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+.toilet-ng { background: var(--coral-pale); color: var(--coral); font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+.tag-power { background: var(--sun-pale); color: var(--sun); font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+.tag-swim { background: var(--ocean-pale); color: var(--ocean); font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+.tag-warn { background: #fff8e1; color: #b45309; font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 700; }
+
+.map-btn {
+  display: block; width: 100%; padding: 13px;
+  background: var(--ocean); color: white;
+  text-align: center; border-radius: var(--radius-sm);
+  text-decoration: none; font-weight: 700; font-size: 14px;
+  margin-top: 14px; font-family: 'Zen Kaku Gothic New', sans-serif;
+}
+
+.caution-card {
+  background: var(--coral-pale);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(192,57,43,0.15);
+  padding: 12px 14px; margin-top: 12px;
+}
+.caution-title { font-size: 13px; font-weight: 700; color: var(--coral); margin-bottom: 6px; }
+.caution-item { font-size: 12px; color: #7a2520; line-height: 1.7; padding-left: 12px; position: relative; }
+.caution-item::before { content: '·'; position: absolute; left: 3px; font-weight: 900; }
+
+.info-green {
+  background: var(--leaf-pale);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(45,106,79,0.15);
+  padding: 12px 14px; margin-top: 12px;
+}
+.info-green-title { font-size: 13px; font-weight: 700; color: var(--leaf); margin-bottom: 6px; }
+.info-green-item { font-size: 12px; color: #1a4731; line-height: 1.7; padding-left: 12px; position: relative; }
+.info-green-item::before { content: '·'; position: absolute; left: 3px; font-weight: 900; }
+
+/* bus */
+.bus-section { margin-bottom: 20px; }
+.bus-card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; margin-bottom: 12px; }
+.bus-card-header { padding: 11px 14px; background: var(--night-pale); font-size: 13px; font-weight: 700; color: var(--night); }
+.bus-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.bus-row:last-child { border-bottom: none; }
+.bus-route { color: var(--text-mid); font-size: 12px; }
+.bus-time { font-weight: 700; color: var(--text); }
+.bus-arrive { font-size: 12px; color: var(--ocean-light); }
+.bus-highlight { background: var(--ocean-pale); }
+
+/* tasks */
+.task-group { margin-bottom: 20px; }
+.task-group-title { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--text-light); margin-bottom: 10px; text-transform: uppercase; }
+.task-item { background: var(--white); border-radius: var(--radius-sm); border: 1px solid var(--border); padding: 12px 14px; margin-bottom: 8px; display: flex; gap: 12px; align-items: flex-start; transition: opacity 0.2s; }
+.task-item.done { opacity: 0.45; }
+.task-cb { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--sand-dark); flex-shrink: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; margin-top: 1px; transition: all 0.2s; background: var(--white); }
+.task-cb.checked { background: var(--leaf); border-color: var(--leaf); }
+.task-cb.checked::after { content: '✓'; font-size: 12px; color: white; }
+.task-info { flex: 1; }
+.task-name { font-size: 14px; font-weight: 500; line-height: 1.4; }
+.task-meta { font-size: 12px; color: var(--text-light); margin-top: 3px; }
+.task-badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; flex-shrink: 0; white-space: nowrap; }
+.badge-urgent { background: var(--coral-pale); color: var(--coral); }
+.badge-money { background: var(--sun-pale); color: var(--sun); }
+
+/* money */
+.money-total-card { background: var(--ocean); color: white; border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+.money-total-label { font-size: 13px; opacity: 0.8; }
+.money-total-val { font-size: 28px; font-weight: 700; }
+.money-total-sub { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+.money-card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; margin-bottom: 12px; }
+.money-card-header { padding: 11px 14px; background: var(--ocean-pale); font-size: 13px; font-weight: 700; color: var(--ocean); }
+.money-row-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.money-row-item:last-child { border-bottom: none; }
+.money-row-name { color: var(--text-mid); }
+.money-row-amt { font-weight: 700; color: var(--text); }
+.money-paid { text-decoration: line-through; color: var(--text-light); }
+.paid-toggle { font-size: 11px; padding: 3px 10px; border-radius: 10px; border: 1.5px solid var(--leaf); background: none; color: var(--leaf); cursor: pointer; font-family: 'Zen Kaku Gothic New', sans-serif; transition: all 0.2s; }
+.paid-toggle.paid { background: var(--leaf); color: white; }
+
+/* baggage */
+.bag-section { margin-bottom: 20px; }
+.bag-section-title { font-size: 13px; font-weight: 700; color: var(--text-mid); margin-bottom: 10px; padding: 8px 12px; background: var(--white); border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.bag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bag-item { background: var(--white); border-radius: var(--radius-sm); border: 1px solid var(--border); padding: 10px 12px; display: flex; gap: 9px; align-items: center; cursor: pointer; transition: all 0.2s; }
+.bag-item.packed { background: var(--leaf-pale); border-color: rgba(45,106,79,0.2); }
+.bag-check { width: 18px; height: 18px; border-radius: 4px; border: 2px solid var(--sand-dark); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; transition: all 0.2s; }
+.bag-item.packed .bag-check { background: var(--leaf); border-color: var(--leaf); color: white; }
+.bag-item.packed .bag-check::after { content: '✓'; }
+.bag-name { font-size: 13px; }
+.bag-item.packed .bag-name { color: var(--leaf); }
+
+.metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 12px; }
+.metric { background: var(--white); border-radius: var(--radius-md, 8px); border: 1px solid var(--border); padding: 12px; text-align: center; }
+.metric-val { font-size: 22px; font-weight: 700; color: var(--text); }
+.metric-label { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+
+.progress-bar-wrap { background: var(--ocean-pale); border-radius: 20px; height: 6px; margin-top: 8px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: var(--ocean); border-radius: 20px; transition: width 0.4s ease; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <svg class="header-wave" viewBox="0 0 140 100" fill="none">
+    <path d="M0 50 Q35 20 70 50 Q105 80 140 50 L140 100 L0 100 Z" fill="white"/>
+    <path d="M0 60 Q35 30 70 60 Q105 90 140 60 L140 100 L0 100 Z" fill="white" opacity="0.5"/>
+  </svg>
+  <div class="header-label">2026年3月25日〜29日</div>
+  <div class="header-title">小笠原諸島<br>家族旅行ガイド</div>
+  <div class="header-dates">父島 · 4名（大人2・子供2）</div>
+  <div class="header-chips">
+    <span class="chip">🚢 おがさわら丸</span>
+    <span class="chip">🏝️ 父島 3泊</span>
+    <span class="chip">🐢 ウミガメ</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('itinerary')"><span class="nav-icon">📅</span>旅程</button>
+  <button class="nav-btn" onclick="showSection('cycling')"><span class="nav-icon">🚲</span>自転車</button>
+  <button class="nav-btn" onclick="showSection('bus')"><span class="nav-icon">🚌</span>バス</button>
+  <button class="nav-btn" onclick="showSection('tasks')"><span class="nav-icon">✅</span>タスク</button>
+  <button class="nav-btn" onclick="showSection('money')"><span class="nav-icon">💴</span>費用</button>
+  <button class="nav-btn" onclick="showSection('baggage')"><span class="nav-icon">🎒</span>持ち物</button>
+</nav>
+
+<!-- ======== 旅程 ======== -->
+<div id="sec-itinerary" class="section active">
+  <div class="day-tabs">
+    <button class="day-tab active" onclick="showDay(0)">3/25 水</button>
+    <button class="day-tab" onclick="showDay(1)">3/26 木</button>
+    <button class="day-tab" onclick="showDay(2)">3/27 金</button>
+    <button class="day-tab" onclick="showDay(3)">3/28 土</button>
+    <button class="day-tab" onclick="showDay(4)">3/29 日</button>
+  </div>
+
+  <div class="day-card active" id="day-0">
+    <div class="day-header-card">
+      <div class="day-icon-circle" style="background:#e8f4f8;">🚢</div>
+      <div><div class="day-title-text">移動日</div><div class="day-subtitle">東京 → 父島（約25時間30分の船旅）</div></div>
+    </div>
+    <div class="timeline">
+      <div class="event"><div class="event-dot highlight"></div><div class="event-body"><div class="event-time">10:40</div><div class="event-name">最終チェックイン締切</div><div class="event-desc">この時間までに乗船手続きを完了してください。</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-body"><div class="event-time">11:00</div><div class="event-name">東京（竹芝桟橋）出港</div><div class="event-desc">おがさわら丸 特2等寝台・1等室。船内でゆっくり過ごしましょう。酔い止めを忘れずに。</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-body"><div class="event-time">終日</div><div class="event-name">船内で過ごす</div><div class="event-desc">翌11:00頃に父島到着予定。デッキからの海の景色や船内レストランを楽しんで。</div></div></div>
+    </div>
+  </div>
+
+  <div class="day-card" id="day-1">
+    <div class="day-header-card">
+      <div class="day-icon-circle" style="background:#e8f5ee;">🐢</div>
+      <div><div class="day-title-text">到着・サイクリング・ウミガメ</div><div class="day-subtitle">父島到着！盛りだくさんの1日</div></div>
+    </div>
+    <div class="timeline">
+      <div class="event"><div class="event-dot highlight"></div><div class="event-body"><div class="event-time">11:00</div><div class="event-name">父島 二見港 到着</div><div class="event-desc">ホテルスタッフが荷物をピックアップ。身軽に動けます。小笠原プリンセス号への連絡も到着後すみやかに。</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-body"><div class="event-time">11:20〜17:00頃</div><div class="event-name">電動自転車レンタル（小笠原観光）</div><div class="event-desc">4台 × 2,000円（クーポン10%オフ適用）。17:20発のバスに乗るため17:00頃までに返却。</div><div class="event-tags"><span class="etag etag-bus">🚌 17:20発バスで帰宅</span></div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-body"><div class="event-time">13:30〜15:50</div><div class="event-name">小笠原海洋センター ウミガメ教室</div><div class="event-desc">2時間コース。ウミガメの生態をじっくり学べます。</div><div class="event-tags"><span class="etag etag-toilet">🚻 トイレあり</span></div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-body"><div class="event-time">16:20〜16:35</div><div class="event-name">ウェザーステーション展望台</div><div class="event-desc">二見湾を一望する絶景スポット。急坂のため強モード必須。</div><div class="event-tags"><span class="etag etag-power">⚡ 強モード</span><span class="etag etag-no-toilet">⚠️ トイレなし</span></div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-body"><div class="event-time">16:40〜16:50</div><div class="event-name">三日月山展望台</div><div class="event-desc">港を見下ろす景色。返却前最後のビューポイント。</div><div class="event-tags"><span class="etag etag-no-toilet">⚠️ トイレなし</span></div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-body"><div class="event-time">16:50〜17:00</div><div class="event-name">大神山神社 → 自転車返却</div><div class="event-desc">石灯籠の参道を散策後、小笠原観光へ返却。周辺にトイレあり。</div><div class="event-tags"><span class="etag etag-toilet">🚻 周辺トイレあり</span></div></div></div>
+      <div class="event"><div class="event-dot highlight"></div><div class="event-body"><div class="event-time">17:20発 → 17:29着</div><div class="event-name">🚌 バスで扇浦海岸へ</div><div class="event-desc">村役場前 17:20発 → 扇浦海岸 17:29着（扇浦線）。乗り遅れないよう17:00返却が目安。</div></div></div>
+      <div class="event"><div class="event-dot highlight"></div><div class="event-body"><div class="event-time">17:30頃</div><div class="event-name">ホテル チェックイン</div><div class="event-desc">アイランドリゾート父島南風。2食付きスタンダードプラン（3泊）。最寄：扇浦海岸バス停。</div></div></div>
+    </div>
+  </div>
+
+  <div class="day-card" id="day-2">
+    <div class="day-header-card">
+      <div class="day-icon-circle" style="background:#e8f4f8;">🐬</div>
+      <div><div class="day-title-text">海ツアー・星空観察</div><div class="day-subtitle">1日まるごと海と宇宙を満喫</div></div>
+    </div>
+    <div class="timeline">
+      <div class="event"><div class="event-dot highlight"></div><div class="event-body"><div class="event-time">8:13発 → 8:25着</div><div class="event-name">🚌 バスで村役場前へ（必須）</div><div class="event-desc">扇浦海岸 8:13発 → 村役場前 8:25着。8:50集合に間に合わせるため絶対に乗ること！ホテルは8:00頃出発。</div><div class="event-tags"><span class="etag etag-bus">扇浦線 / 大人200円・小人100円</span></div></div></div>
+      <div class="event"><div class="event-dot highlight"></div><div class="event-body"><div class="event-time">8:40までに到着（8:50集合・遅刻厳禁）</div><div class="event-name">📍 青灯台岸壁（乗船場所）集合</div><div class="event-desc">おがさわら丸のすぐ近く・白い屋根の下。10分前までに集合のこと（遅刻厳禁）。近くにトイレあり。バス停「青灯台入口」が最寄り。</div><div class="event-tags"><span class="etag etag-toilet">🚻 近くにトイレあり</span></div></div></div>
+      <div class="event"><div class="event-dot highlight"></div><div class="event-body"><div class="event-time">9:00〜15:00</div><div class="event-name">小笠原プリンセス号 1日ツアー</div><div class="event-desc">南島上陸・ドルフィンスイム・ホエールウォッチング。お弁当を事前手配すること！</div><div class="event-tags"><span class="etag etag-swim">🌊 海遊び</span><span class="etag etag-food">🍱 弁当要手配</span></div></div></div>
+      <div class="event"><div class="event-dot highlight"></div><div class="event-body"><div class="event-time">19:25〜21:15</div><div class="event-name">スターウォッチングツアー</div><div class="event-desc">交流センターバス停に19:25集合。満天の星空観察。父島は光害が少なく天の川も見えます。</div><div class="event-tags"><span class="etag etag-bus">📍 交流センターバス停 集合</span></div></div></div>
+    </div>
+    <div class="info-card" style="margin-top:12px;">
+      <div class="section-sub">3/27の持ち物</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.9;">
+        🥤 飲み物 &nbsp;·&nbsp; 👒 帽子 &nbsp;·&nbsp; 🏖️ タオル &nbsp;·&nbsp; 👙 水着 &nbsp;·&nbsp; 🤿 ゴーグル &nbsp;·&nbsp; 👟 マリンシューズ<br>
+        ☀️ 日焼け止め &nbsp;·&nbsp; 🍱 お弁当（事前手配）&nbsp;·&nbsp; 💊 酔い止め（船酔い対策）
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="day-3">
+    <div class="day-header-card">
+      <div class="day-icon-circle" style="background:#eef0f8;">🥾</div>
+      <div><div class="day-title-text">トレッキング</div><div class="day-subtitle">たびんちゅ ハートロックツアー</div></div>
+    </div>
+    <div class="timeline">
+      <div class="event"><div class="event-dot highlight"></div><div class="event-body"><div class="event-time">8:25 集合</div><div class="event-name">ハートロックツアー（たびんちゅ）集合</div><div class="event-desc">ホテルビーチコマ前に8:25集合。1日トレッキング。固有種の植生や絶景を楽しめるコース。お弁当を事前手配すること！</div><div class="event-tags"><span class="etag etag-food">🍱 弁当要手配</span><span class="etag etag-bus">📍 ホテルビーチコマ前 集合</span></div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-body"><div class="event-time">〜15:00</div><div class="event-name">ハートロックツアー 終了</div></div></div>
+      <div class="event"><div class="event-dot highlight"></div><div class="event-body"><div class="event-time">19:00</div><div class="event-name">居酒屋マンタ で夕食</div><div class="event-desc">旅の思い出話に花を咲かせましょう。</div></div></div>
+    </div>
+    <div class="info-card" style="margin-top:12px;">
+      <div class="section-sub">3/28の持ち物</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.9;">
+        🥤 飲み物（多めに） &nbsp;·&nbsp; 👒 帽子 &nbsp;·&nbsp; 🏖️ タオル &nbsp;·&nbsp; 🥾 トレッキングシューズ<br>
+        👕 長袖・長ズボン &nbsp;·&nbsp; 🦟 虫除けスプレー &nbsp;·&nbsp; 🌧️ レインウェア &nbsp;·&nbsp; 🍱 お弁当（事前手配）
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="day-4">
+    <div class="day-header-card">
+      <div class="day-icon-circle" style="background:#fef3eb;">🌅</div>
+      <div><div class="day-title-text">最終日・西海岸サイクリング</div><div class="day-subtitle">父島を最後まで楽しんで帰路へ</div></div>
+    </div>
+    <div class="timeline">
+      <div class="event"><div class="event-dot highlight"></div><div class="event-body"><div class="event-time">8:13発 → 8:25着</div><div class="event-name">🚌 バスで村役場前へ</div><div class="event-desc">扇浦海岸 8:13発 → 村役場前 8:25着。ホテルは8:00頃に出発を。</div><div class="event-tags"><span class="etag etag-bus">扇浦線 / 大人200円・小人100円</span></div></div></div>
+      <div class="event"><div class="event-dot highlight"></div><div class="event-body"><div class="event-time">8:30〜13:10</div><div class="event-name">電動自転車 西海岸ルート</div><div class="event-desc">コペペ海岸・中山峠・長崎展望台・宮之浜をめぐります。水着・ゴーグル持参で。</div><div class="event-tags"><span class="etag etag-swim">🌊 シュノーケル</span></div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-body"><div class="event-time">13:10</div><div class="event-name">自転車返却・荷物まとめ</div><div class="event-desc">14:40が最終チェックイン。13:40発バスで扇浦海岸13:49着。余裕を持って行動を。</div><div class="event-tags"><span class="etag etag-bus">🚌 13:40発バス利用</span></div></div></div>
+      <div class="event"><div class="event-dot highlight"></div><div class="event-body"><div class="event-time">15:00</div><div class="event-name">父島 出港</div><div class="event-desc">おがさわら丸 2等和室。東京には翌朝到着予定。</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== 自転車 ======== -->
+<div id="sec-cycling" class="section">
+  <div class="cycling-day-tabs">
+    <button class="cycling-tab active" onclick="showCycling(0)">3/26（木）<br><small>海岸・ウミガメルート</small></button>
+    <button class="cycling-tab" onclick="showCycling(1)">3/29（日）<br><small>西海岸絶景ルート</small></button>
+  </div>
+
+  <!-- Cycling Day 1: 3/26 -->
+  <div class="cycling-panel active" id="cyc-0">
+    <div class="info-grid">
+      <div class="info-cell"><div class="info-cell-label">レンタル時間</div><div class="info-cell-val">11:20〜17:00</div></div>
+      <div class="info-cell"><div class="info-cell-label">走行距離</div><div class="info-cell-val">約14〜16km</div></div>
+      <div class="info-cell"><div class="info-cell-label">費用（10%オフ）</div><div class="info-cell-val">約7,200円</div></div>
+      <div class="info-cell"><div class="info-cell-label">帰りのバス</div><div class="info-cell-val">17:20発</div></div>
+    </div>
+    <div class="info-card">
+      <div class="section-sub">持ち物</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.8;">🥤 飲み物 &nbsp;·&nbsp; 👒 帽子 &nbsp;·&nbsp; 🏖️ タオル &nbsp;·&nbsp; 👡 サンダル（海に入る可能性あり）</div>
+    </div>
+
+    <div class="section-sub">ルート詳細</div>
+
+    <div class="route-step">
+      <div class="route-spot">
+        <div class="spot-num">1</div>
+        <div>
+          <div class="spot-name">小笠原観光 出発</div>
+          <div class="spot-time">11:20</div>
+          <div class="spot-desc">クーポン（10%オフ）を忘れずに。出発前にトイレを済ませておくこと。</div>
+          <div class="spot-tags"><span class="toilet-ok">🚻 トイレあり（周辺）</span></div>
+        </div>
+      </div>
+      <div class="route-move"><div class="route-move-line"></div><div class="route-move-text">↓ 約10分（約1.5km）</div></div>
+    </div>
+
+    <div class="route-step">
+      <div class="route-spot">
+        <div class="spot-num">2</div>
+        <div>
+          <div class="spot-name">製氷海岸</div>
+          <div class="spot-time">11:30〜12:10</div>
+          <div class="spot-desc">海を眺めながらピクニックランチ。潮だまりで生き物観察を楽しんで。</div>
+          <div class="spot-tags"><span class="toilet-ng">⚠️ トイレなし</span></div>
+        </div>
+      </div>
+      <div class="route-move"><div class="route-move-line"></div><div class="route-move-text">↓ 約10分（約1km）</div></div>
+    </div>
+
+    <div class="route-step">
+      <div class="route-spot">
+        <div class="spot-num">3</div>
+        <div>
+          <div class="spot-name">境浦海岸</div>
+          <div class="spot-time">12:20〜12:40</div>
+          <div class="spot-desc">第二次世界大戦の座礁船が見える。魚・ヤドカリの観察にも最適。近くに公衆トイレあり。</div>
+          <div class="spot-tags"><span class="toilet-ok">🚻 近くにトイレあり</span></div>
+        </div>
+      </div>
+      <div class="route-move"><div class="route-move-line"></div><div class="route-move-text">↓ 約10分（約1.5km）</div></div>
+    </div>
+
+    <div class="route-step">
+      <div class="route-spot">
+        <div class="spot-num">4</div>
+        <div>
+          <div class="spot-name">小笠原海洋センター（ウミガメ教室）</div>
+          <div class="spot-time">12:50到着 → 13:30〜15:50</div>
+          <div class="spot-desc">2時間のウミガメ教室。到着後と教室前にトイレを済ませておくこと。</div>
+          <div class="spot-tags"><span class="toilet-ok">🚻 トイレあり</span></div>
+        </div>
+      </div>
+      <div class="route-move"><div class="route-move-line"></div><div class="route-move-text">↓ 約15分（約2km・急坂・強モード）</div></div>
+    </div>
+
+    <div class="route-step">
+      <div class="route-spot">
+        <div class="spot-num">5</div>
+        <div>
+          <div class="spot-name">ウェザーステーション展望台</div>
+          <div class="spot-time">16:20〜16:35</div>
+          <div class="spot-desc">二見湾を一望できる絶景！急坂のため電動アシスト「強モード」を使用。</div>
+          <div class="spot-tags"><span class="tag-power">⚡ 強モード必須</span><span class="toilet-ng">⚠️ トイレなし</span></div>
+        </div>
+      </div>
+      <div class="route-move"><div class="route-move-line"></div><div class="route-move-text">↓ 約5分（約0.5km）</div></div>
+    </div>
+
+    <div class="route-step">
+      <div class="route-spot">
+        <div class="spot-num">6</div>
+        <div>
+          <div class="spot-name">三日月山展望台</div>
+          <div class="spot-time">16:40〜16:50</div>
+          <div class="spot-desc">港を見下ろす落ち着いた展望台。</div>
+          <div class="spot-tags"><span class="toilet-ng">⚠️ トイレなし</span></div>
+        </div>
+      </div>
+      <div class="route-move"><div class="route-move-line"></div><div class="route-move-text">↓ 約5分（約0.5km）</div></div>
+    </div>
+
+    <div class="route-step">
+      <div class="route-spot">
+        <div class="spot-num">7</div>
+        <div>
+          <div class="spot-name">大神山神社 → 小笠原観光 返却</div>
+          <div class="spot-time">16:50〜17:00</div>
+          <div class="spot-desc">石灯籠の参道を散策後、返却。周辺にトイレあり。17:20のバスに乗るため17:00返却が目安。</div>
+          <div class="spot-tags"><span class="toilet-ok">🚻 周辺トイレあり</span></div>
+        </div>
+      </div>
+      <div class="route-move"><div class="route-move-line"></div><div class="route-move-text">↓ 徒歩で村役場前バス停へ</div></div>
+    </div>
+
+    <div class="route-step">
+      <div class="route-spot" style="background:var(--night-pale); border-color:rgba(26,31,58,0.15);">
+        <div class="spot-num" style="background:var(--night);">🚌</div>
+        <div>
+          <div class="spot-name" style="color:var(--night);">村役場前 17:20発 → 扇浦海岸 17:29着</div>
+          <div class="spot-time" style="color:var(--night-light);">扇浦線 / 大人200円・小人100円</div>
+          <div class="spot-desc">これを逃すと次は18:10発で17:30チェックインに間に合いません。必ず17:00に返却！</div>
+        </div>
+      </div>
+    </div>
+
+    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&origin=小笠原観光+父島&destination=小笠原観光+父島&waypoints=製氷海岸+父島|境浦海岸+父島|小笠原海洋センター+父島|ウェザーステーション展望台+父島|三日月山展望台+父島|大神山神社+父島&travelmode=bicycling" target="_blank">🗺️ Google マップで開く</a>
+
+    <div class="caution-card">
+      <div class="caution-title">⚠️ 注意事項</div>
+      <div class="caution-item">17:00までに返却しないと17:20のバスに乗り遅れ、チェックインに間に合わない</div>
+      <div class="caution-item">製氷海岸はトイレなし → 出発前と境浦海岸でこまめに済ませること</div>
+      <div class="caution-item">ウェザーステーションは急坂 → 強モード必須</div>
+    </div>
+  </div>
+
+  <!-- Cycling Day 2: 3/29 -->
+  <div class="cycling-panel" id="cyc-1">
+    <div class="info-grid">
+      <div class="info-cell"><div class="info-cell-label">レンタル時間</div><div class="info-cell-val">8:30〜13:10</div></div>
+      <div class="info-cell"><div class="info-cell-label">走行距離</div><div class="info-cell-val">約25km</div></div>
+      <div class="info-cell"><div class="info-cell-label">費用（10%オフ）</div><div class="info-cell-val">約7,200円</div></div>
+      <div class="info-cell"><div class="info-cell-label">帰りのバス</div><div class="info-cell-val">13:40発</div></div>
+    </div>
+    <div class="info-card">
+      <div class="section-sub">持ち物</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.8;">🥤 飲み物 &nbsp;·&nbsp; 👒 帽子 &nbsp;·&nbsp; 🏖️ タオル &nbsp;·&nbsp; 👙 水着 &nbsp;·&nbsp; 🤿 ゴーグル &nbsp;·&nbsp; 👟 マリンシューズ</div>
+    </div>
+
+    <div class="section-sub">ルート詳細</div>
+
+    <div class="route-step">
+      <div class="route-spot">
+        <div class="spot-num">1</div>
+        <div>
+          <div class="spot-name">小笠原観光 出発</div>
+          <div class="spot-time">8:30</div>
+          <div class="spot-desc">クーポン（10%オフ）を忘れずに。出発前にトイレを済ませておくこと。</div>
+          <div class="spot-tags"><span class="toilet-ok">🚻 トイレあり（周辺）</span></div>
+        </div>
+      </div>
+      <div class="route-move"><div class="route-move-line"></div><div class="route-move-text">↓ 約35分（7km）</div></div>
+    </div>
+
+    <div class="route-step">
+      <div class="route-spot" style="border-color: rgba(45,106,79,0.3);">
+        <div class="spot-num" style="background:var(--leaf);">2</div>
+        <div>
+          <div class="spot-name">コペペ海岸</div>
+          <div class="spot-time">9:05〜10:05（60分）</div>
+          <div class="spot-desc">透明度が高く波が穏やか。シュノーケル・魚観察に最適。シャワー更衣室あり（海遊び後に着替え可）。</div>
+          <div class="spot-tags">
+            <span class="toilet-ok">🚻 トイレ・水シャワーあり</span>
+            <span class="tag-swim">🤿 シュノーケル</span>
+            <span class="tag-warn">👆 ここが最後のトイレ！必ず済ませること</span>
+          </div>
+        </div>
+      </div>
+      <div class="route-move"><div class="route-move-line"></div><div class="route-move-text">↓ 約25分（3.5km・上り坂・強モード推奨）</div></div>
+    </div>
+
+    <div class="route-step">
+      <div class="route-spot">
+        <div class="spot-num">3</div>
+        <div>
+          <div class="spot-name">中山峠展望台</div>
+          <div class="spot-time">10:30〜10:45（15分）</div>
+          <div class="spot-desc">二見湾の景色を一望。ゆるい上り坂のため「強モード」推奨。近くに公衆トイレあり（Googleマップで確認済み）。</div>
+          <div class="spot-tags"><span class="toilet-ok">🚻 近くにトイレあり</span><span class="tag-power">⚡ 強モード推奨</span></div>
+        </div>
+      </div>
+      <div class="route-move"><div class="route-move-line"></div><div class="route-move-text">↓ 約60分（9km・最長区間）</div></div>
+    </div>
+
+    <div class="route-step">
+      <div class="route-spot">
+        <div class="spot-num">4</div>
+        <div>
+          <div class="spot-name">長崎展望台</div>
+          <div class="spot-time">11:45〜12:10（25分）</div>
+          <div class="spot-desc">断崖の絶景と西海岸のパノラマ。父島随一の眺望スポット。</div>
+          <div class="spot-tags"><span class="toilet-ng">⚠️ トイレなし</span></div>
+        </div>
+      </div>
+      <div class="route-move"><div class="route-move-line"></div><div class="route-move-text">↓ 約20分（4.5km）</div></div>
+    </div>
+
+    <div class="route-step">
+      <div class="route-spot">
+        <div class="spot-num">5</div>
+        <div>
+          <div class="spot-name">宮之浜</div>
+          <div class="spot-time">12:30〜13:00（30分）</div>
+          <div class="spot-desc">ヤドカリ・魚の観察にぴったりの穏やかなビーチ。「父島宮之浜道」公衆トイレが近くにあり。</div>
+          <div class="spot-tags"><span class="toilet-ok">🚻 近くにトイレあり</span></div>
+        </div>
+      </div>
+      <div class="route-move"><div class="route-move-line"></div><div class="route-move-text">↓ 約10分（1km）</div></div>
+    </div>
+
+    <div class="route-step">
+      <div class="route-spot">
+        <div class="spot-num">6</div>
+        <div>
+          <div class="spot-name">小笠原観光 返却</div>
+          <div class="spot-time">13:10</div>
+          <div class="spot-desc">返却後、荷物をまとめて村役場前バス停へ。</div>
+          <div class="spot-tags"><span class="toilet-ok">🚻 周辺トイレあり</span></div>
+        </div>
+      </div>
+      <div class="route-move"><div class="route-move-line"></div><div class="route-move-text">↓ 徒歩で村役場前バス停へ</div></div>
+    </div>
+
+    <div class="route-step">
+      <div class="route-spot" style="background:var(--night-pale); border-color:rgba(26,31,58,0.15);">
+        <div class="spot-num" style="background:var(--night);">🚌</div>
+        <div>
+          <div class="spot-name" style="color:var(--night);">村役場前 13:40発 → 扇浦海岸 13:49着</div>
+          <div class="spot-time" style="color:var(--night-light);">扇浦線 / 大人200円・小人100円</div>
+          <div class="spot-desc">返却13:10 → バス13:40まで30分の余裕あり。14:40最終チェックインに余裕で間に合います。</div>
+        </div>
+      </div>
+    </div>
+
+    <a class="map-btn" href="https://www.google.com/maps/dir/小笠原観光/コペペ海岸/中山峠展望台/長崎展望台/宮之浜/小笠原観光" target="_blank">🗺️ Google マップで開く</a>
+
+    <div class="info-green">
+      <div class="info-green-title">✅ トイレまとめ（3/29）</div>
+      <div class="info-green-item">小笠原観光（出発時）→ 周辺にあり</div>
+      <div class="info-green-item">コペペ海岸 → トイレ・シャワーあり（⭐ 必ず済ませること）</div>
+      <div class="info-green-item">中山峠展望台 → 近くにトイレあり</div>
+      <div class="info-green-item">長崎展望台 → トイレなし</div>
+      <div class="info-green-item">宮之浜 → 近くにトイレあり</div>
+    </div>
+
+    <div class="caution-card">
+      <div class="caution-title">⚠️ 注意事項</div>
+      <div class="caution-item">コペペ海岸を出る前に全員トイレ。子供に「ここが最後のトイレだよ」と伝えること</div>
+      <div class="caution-item">中山峠〜長崎展望台間が9kmと最長区間。余裕を持って走ること</div>
+      <div class="caution-item">14:40の最終チェックインを絶対に逃さないこと</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== バス ======== -->
+<div id="sec-bus" class="section">
+  <div class="info-card" style="margin-bottom:16px;">
+    <div style="font-size:13px;font-weight:700;color:var(--ocean);margin-bottom:8px;">路線・運賃情報</div>
+    <div style="font-size:13px;color:var(--text-mid);line-height:1.9;">
+      乗車区間：村役場前（①）→ 扇浦海岸（⑰）<br>
+      路線：扇浦線（ピンク）<br>
+      運賃：大人 200円 / 小人 100円<br>
+      ホテル最寄り：扇浦海岸バス停<br>
+      自転車返却場所最寄り：村役場前バス停<br>
+      ※ 平日は全便運行・土日祝は色つきの便のみ
+    </div>
+  </div>
+
+  <div class="bus-card">
+    <div class="bus-card-header">🚌 3/26（木）— 自転車返却後、ホテルへ</div>
+    <div class="bus-row">
+      <div><div style="font-size:13px;font-weight:500;">村役場前 発</div><div class="bus-route">→ 扇浦海岸 着</div></div>
+      <div style="text-align:right;"><div class="bus-time">17:20 → 17:29</div><div class="bus-arrive">チェックイン17:30に間に合う</div></div>
+    </div>
+    <div class="bus-row" style="background:var(--coral-pale);">
+      <div><div style="font-size:13px;font-weight:500;">村役場前 発</div><div class="bus-route">→ 扇浦海岸 着</div></div>
+      <div style="text-align:right;"><div class="bus-time" style="color:var(--coral);">18:10 → 18:19</div><div class="bus-arrive" style="color:var(--coral);">⚠️ チェックインに間に合わない</div></div>
+    </div>
+    <div style="padding:10px 14px;font-size:12px;color:var(--coral);">→ 17:00までに自転車を返却して17:20のバスに乗ること！</div>
+  </div>
+
+  <div class="bus-card">
+    <div class="bus-card-header">🚌 3/29（日）— 朝：ホテル→自転車レンタルへ</div>
+    <div class="bus-row bus-highlight">
+      <div><div style="font-size:13px;font-weight:500;">扇浦海岸 発</div><div class="bus-route">→ 村役場前 着</div></div>
+      <div style="text-align:right;"><div class="bus-time">8:13 → 8:25</div><div class="bus-arrive">8:30レンタル開始にぴったり</div></div>
+    </div>
+    <div style="padding:10px 14px;font-size:12px;color:var(--text-mid);">ホテル出発は8:00頃を目安に。バス停まで余裕を持って。</div>
+  </div>
+
+  <div class="bus-card">
+    <div class="bus-card-header">🚌 3/29（日）— 帰り：自転車返却後、港へ</div>
+    <div class="bus-row bus-highlight">
+      <div><div style="font-size:13px;font-weight:500;">村役場前 発</div><div class="bus-route">→ 扇浦海岸 着</div></div>
+      <div style="text-align:right;"><div class="bus-time">13:40 → 13:49</div><div class="bus-arrive">最終チェックイン14:40に余裕</div></div>
+    </div>
+    <div style="padding:10px 14px;font-size:12px;color:var(--text-mid);">自転車返却13:10 → バスまで30分の余裕あり</div>
+  </div>
+
+  <div class="caution-card">
+    <div class="caution-title">⚠️ バス利用の注意</div>
+    <div class="caution-item">3/29（日）は休日のため色つきの便のみ運行</div>
+    <div class="caution-item">サーフボードや自転車など大きな物は持ち込み不可</div>
+    <div class="caution-item">清瀬交差点や診療所付近など一部乗降禁止区間あり</div>
+    <div class="caution-item">問い合わせ：村営バス営業所 Tel. 04998(2)3988</div>
+  </div>
+</div>
+
+<!-- ======== タスク ======== -->
+<div id="sec-tasks" class="section">
+  <div style="margin-bottom:16px;">
+    <div style="background:var(--white);border-radius:var(--radius);border:1px solid var(--border);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:13px;color:var(--text-light);">完了済みタスク</div>
+        <div style="font-size:22px;font-weight:700;" id="task-progress-text">0 / 6</div>
+      </div>
+      <div style="width:80px;">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="task-progress-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">到着後すぐ（3/26）</div>
+    <div class="task-item" id="task-0">
+      <div class="task-cb" onclick="toggleTask(0)"></div>
+      <div class="task-info">
+        <div class="task-name">小笠原プリンセス号へ到着連絡</div>
+        <div class="task-meta">3/26 到着後すみやかに — 3/27ツアーの準備確認</div>
+      </div>
+      <span class="task-badge badge-urgent">要対応</span>
+    </div>
+    <div class="task-item" id="task-1">
+      <div class="task-cb" onclick="toggleTask(1)"></div>
+      <div class="task-info">
+        <div class="task-name">3/27・3/28のお弁当手配</div>
+        <div class="task-meta">ホテルビーチコマ等に連絡 — 3/26夜までに</div>
+      </div>
+      <span class="task-badge badge-urgent">要対応</span>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">現地精算</div>
+    <div class="task-item" id="task-2">
+      <div class="task-cb" onclick="toggleTask(2)"></div>
+      <div class="task-info">
+        <div class="task-name">自転車レンタル代（3/26）</div>
+        <div class="task-meta">小笠原観光 — 約7,200円（10%オフ後）</div>
+      </div>
+      <span class="task-badge badge-money">精算</span>
+    </div>
+    <div class="task-item" id="task-3">
+      <div class="task-cb" onclick="toggleTask(3)"></div>
+      <div class="task-info">
+        <div class="task-name">各種アクティビティ代（合計）</div>
+        <div class="task-meta">ウミガメ教室・各ツアー等 — 合計 約152,000円</div>
+      </div>
+      <span class="task-badge badge-money">精算</span>
+    </div>
+    <div class="task-item" id="task-4">
+      <div class="task-cb" onclick="toggleTask(4)"></div>
+      <div class="task-info">
+        <div class="task-name">ホテル宿泊費の精算</div>
+        <div class="task-meta">アイランドリゾート父島南風 — 198,000円（チェックアウト時）</div>
+      </div>
+      <span class="task-badge badge-money">精算</span>
+    </div>
+    <div class="task-item" id="task-5">
+      <div class="task-cb" onclick="toggleTask(5)"></div>
+      <div class="task-info">
+        <div class="task-name">自転車レンタル代（3/29）</div>
+        <div class="task-meta">小笠原観光 — 約7,200円（10%オフ後）</div>
+      </div>
+      <span class="task-badge badge-money">精算</span>
+    </div>
+  </div>
+</div>
+
+<!-- ======== 費用 ======== -->
+<div id="sec-money" class="section">
+  <div class="money-total-card">
+    <div>
+      <div class="money-total-label">現地精算 合計</div>
+      <div class="money-total-val" id="remaining-total">¥364,400</div>
+      <div class="money-total-sub">未精算分</div>
+    </div>
+    <div style="font-size:36px;opacity:0.5;">💴</div>
+  </div>
+
+  <div class="money-card">
+    <div class="money-card-header">🏨 ホテル宿泊費（3泊）</div>
+    <div class="money-row-item">
+      <span class="money-row-name">アイランドリゾート父島南風</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="money-row-amt" id="hotel-amt">¥198,000</span>
+        <button class="paid-toggle" id="hotel-btn" onclick="togglePaid('hotel')">精算済にする</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="money-card">
+    <div class="money-card-header">🎯 アクティビティ</div>
+    <div class="money-row-item">
+      <span class="money-row-name">ウミガメ教室（小笠原海洋センター）</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="money-row-amt" id="umi-amt">別途</span>
+        <button class="paid-toggle" id="umi-btn" onclick="togglePaid('umi')">精算済にする</button>
+      </div>
+    </div>
+    <div class="money-row-item">
+      <span class="money-row-name">小笠原プリンセス号 1日ツアー</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="money-row-amt" id="princess-amt">別途</span>
+        <button class="paid-toggle" id="princess-btn" onclick="togglePaid('princess')">精算済にする</button>
+      </div>
+    </div>
+    <div class="money-row-item">
+      <span class="money-row-name">スターウォッチングツアー</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="money-row-amt" id="star-amt">別途</span>
+        <button class="paid-toggle" id="star-btn" onclick="togglePaid('star')">精算済にする</button>
+      </div>
+    </div>
+    <div class="money-row-item">
+      <span class="money-row-name">ハートロックツアー（たびんちゅ）</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="money-row-amt" id="heart-amt">別途</span>
+        <button class="paid-toggle" id="heart-btn" onclick="togglePaid('heart')">精算済にする</button>
+      </div>
+    </div>
+    <div class="money-row-item" style="background:var(--sun-pale);">
+      <span class="money-row-name" style="font-weight:700;">アクティビティ合計</span>
+      <span class="money-row-amt">約¥152,000</span>
+    </div>
+  </div>
+
+  <div class="money-card">
+    <div class="money-card-header">🚲 自転車レンタル（小笠原観光）</div>
+    <div class="money-row-item">
+      <span class="money-row-name">3/26（4台 × 2,000円 × 90%）</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="money-row-amt" id="bike1-amt">¥7,200</span>
+        <button class="paid-toggle" id="bike1-btn" onclick="togglePaid('bike1')">精算済にする</button>
+      </div>
+    </div>
+    <div class="money-row-item">
+      <span class="money-row-name">3/29（4台 × 2,000円 × 90%）</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="money-row-amt" id="bike2-amt">¥7,200</span>
+        <button class="paid-toggle" id="bike2-btn" onclick="togglePaid('bike2')">精算済にする</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== 持ち物 ======== -->
+<div id="sec-baggage" class="section">
+  <div style="background:var(--white);border-radius:var(--radius);border:1px solid var(--border);padding:14px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <div style="font-size:13px;color:var(--text-light);">梱包済み</div>
+      <div style="font-size:22px;font-weight:700;" id="bag-progress-text">0 / 26</div>
+    </div>
+    <div style="width:100px;">
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bag-progress-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="bag-section">
+    <div class="bag-section-title">🧳 基本装備</div>
+    <div class="bag-grid">
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">パスポート・身分証</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">財布・現金</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">スマートフォン</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">充電器・モバイルバッテリー</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">乗船券・予約確認書</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">クーポン（自転車10%オフ）</span></div>
+    </div>
+  </div>
+
+  <div class="bag-section">
+    <div class="bag-section-title">🌊 海・アクティビティ</div>
+    <div class="bag-grid">
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">水着（全員分）</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">ゴーグル</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">マリンシューズ</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">サンダル</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">ラッシュガード</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">日焼け止め</span></div>
+    </div>
+  </div>
+
+  <div class="bag-section">
+    <div class="bag-section-title">🥾 トレッキング（3/28）</div>
+    <div class="bag-grid">
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">トレッキングシューズ</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">長袖・長ズボン</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">虫除けスプレー</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">レインウェア</span></div>
+    </div>
+  </div>
+
+  <div class="bag-section">
+    <div class="bag-section-title">🎒 日常持ち歩き</div>
+    <div class="bag-grid">
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">帽子（全員分）</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">タオル（複数枚）</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">飲み物・水筒</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">救急セット</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">酔い止め（船用）</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">防水バッグ・袋</span></div>
+    </div>
+  </div>
+
+  <div class="bag-section">
+    <div class="bag-section-title">📷 撮影・記録</div>
+    <div class="bag-grid">
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">カメラ・レンズ</span></div>
+      <div class="bag-item" onclick="toggleBag(this)"><div class="bag-check"></div><span class="bag-name">防水ケース</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  const map = ['itinerary','cycling','bus','tasks','money','baggage'];
+  document.querySelectorAll('.nav-btn')[map.indexOf(name)].classList.add('active');
+}
+
+function showDay(idx) {
+  document.querySelectorAll('.day-card').forEach((c,i) => c.classList.toggle('active', i === idx));
+  document.querySelectorAll('.day-tab').forEach((t,i) => t.classList.toggle('active', i === idx));
+}
+
+function showCycling(idx) {
+  document.querySelectorAll('.cycling-panel').forEach((p,i) => p.classList.toggle('active', i === idx));
+  document.querySelectorAll('.cycling-tab').forEach((t,i) => t.classList.toggle('active', i === idx));
+}
+
+const taskDone = [false,false,false,false,false,false];
+function toggleTask(i) {
+  taskDone[i] = !taskDone[i];
+  const item = document.getElementById('task-' + i);
+  item.classList.toggle('done', taskDone[i]);
+  item.querySelector('.task-cb').classList.toggle('checked', taskDone[i]);
+  const done = taskDone.filter(Boolean).length;
+  document.getElementById('task-progress-text').textContent = done + ' / ' + taskDone.length;
+  document.getElementById('task-progress-bar').style.width = (done/taskDone.length*100) + '%';
+}
+
+const paidItems = { hotel:false, umi:false, princess:false, star:false, heart:false, bike1:false, bike2:false };
+const fixedAmts = { hotel:198000, bike1:7200, bike2:7200 };
+function togglePaid(id) {
+  paidItems[id] = !paidItems[id];
+  const btn = document.getElementById(id + '-btn');
+  btn.classList.toggle('paid', paidItems[id]);
+  btn.textContent = paidItems[id] ? '✓ 精算済' : '精算済にする';
+  const amtEl = document.getElementById(id + '-amt');
+  if (amtEl && fixedAmts[id]) amtEl.classList.toggle('money-paid', paidItems[id]);
+  let remaining = 0;
+  if (!paidItems['hotel']) remaining += 198000;
+  if (!paidItems['bike1']) remaining += 7200;
+  if (!paidItems['bike2']) remaining += 7200;
+  if (!paidItems['umi'] || !paidItems['princess'] || !paidItems['star'] || !paidItems['heart']) remaining += 152000;
+  document.getElementById('remaining-total').textContent = '¥' + remaining.toLocaleString();
+}
+
+function toggleBag(el) {
+  el.classList.toggle('packed');
+  const done = document.querySelectorAll('.bag-item.packed').length;
+  document.getElementById('bag-progress-text').textContent = done + ' / 26';
+  document.getElementById('bag-progress-bar').style.width = (done/26*100) + '%';
+}
+</script>
+</body>
+</html>
